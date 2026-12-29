@@ -1,0 +1,5 @@
+scifact/
+scifact.zip
+*.npz
+*.json
+__pycache__/
