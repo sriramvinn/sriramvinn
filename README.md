@@ -7,7 +7,7 @@
 
 AI engineer with nearly four years building agents, search and other LLM products in Python and TypeScript. Lead AI Engineer at ToggleNow until September 2026, leading 8 engineers across three AI products. **At a global company with 40+ SAP systems, support mail fell by 70% with the agent system I designed.** Now co-founder and Director of Technology at Bridge91. MSc in Artificial Intelligence, Queen Mary University of London.
 
-**[Talk to me on LinkedIn](https://www.linkedin.com/in/sriramvinnakota)** · [Work](#the-same-question-at-work) · [Skills](#skills)
+**[Talk to me on LinkedIn](https://www.linkedin.com/in/sriramvinnakota)** · [Work](https://github.com/sriramvinn/sriramvinn#the-same-question-at-work) · [Skills](https://github.com/sriramvinn/sriramvinn#skills)
 
 ## The question I work on
 
@@ -15,7 +15,9 @@ When should an agent act, and when should it stop and ask?
 
 Say a mistake costs $c_{\text{err}}$ and asking a person costs $c_{\text{ask}}$. If the agent is right with probability $p$, acting is cheaper than asking only when
 
-$$(1-p)\,c_{\text{err}} < c_{\text{ask}} \quad\Longleftrightarrow\quad p > 1-\frac{c_{\text{ask}}}{c_{\text{err}}}$$
+```math
+(1-p)\,c_{\text{err}} < c_{\text{ask}} \quad\Longleftrightarrow\quad p > 1-\frac{c_{\text{ask}}}{c_{\text{err}}}
+```
 
 If a mistake costs ten times as much as asking a person, the agent should act above 0.90 and ask below it. C. K. Chow derived this [reject rule in 1970](https://doi.org/10.1109/TIT.1970.1054406).
 
@@ -28,7 +30,7 @@ The hard part is $p$. [Modern neural networks are often overconfident](https://a
 
 Too sure of itself, the agent costs 0.99 a task. Asking a person every single time costs 1.00. Dividing its log-odds by one number, fitted on 1,000 labelled tasks, brings the cost down to 0.75, about the same as an agent that knows its own odds exactly.
 
-I made this agent overconfident by multiplying its log-odds by 2.5, so one number can undo it. Real models are messier. An LLM agent does not hand you a ready $p$ either. You build one, from token probabilities, from asking several times and comparing, or from two methods agreeing, and then check it against labelled cases. The [search test below](#search-at-ansearch) tries the last one. Code: [`lab/ask.py`](./lab/ask.py)
+I made this agent overconfident by multiplying its log-odds by 2.5, so one number can undo it. Real models are messier. An LLM agent does not hand you a ready $p$ either. You build one, from token probabilities, from asking several times and comparing, or from two methods agreeing, and then check it against labelled cases. The [search test below](https://github.com/sriramvinn/sriramvinn#search-at-ansearch) tries the last one. Code: [`lab/ask.py`](./lab/ask.py)
 
 ## The same question at work
 
@@ -99,7 +101,9 @@ The chart and the SQL come from a small rebuild you can run, 30 trials each way:
 
 I can't share that code, so here is the core idea on a public benchmark: [SciFact](https://arxiv.org/abs/2004.14974), with 300 test claims and 5,183 abstracts. BM25 matches words, embeddings match meaning, and reciprocal rank fusion scores each abstract by its place in both lists:
 
-$$\text{score}(d) = \sum_{r \in \{\text{BM25},\ \text{embeddings}\}} \frac{1}{60 + \text{rank}_r(d)}$$
+```math
+\text{score}(d) = \sum_{r \in \{\text{BM25},\ \text{embeddings}\}} \frac{1}{60 + \text{rank}_r(d)}
+```
 
 <p><picture>
   <source media="(max-width: 600px)" srcset="./assets/search-phone.svg">
