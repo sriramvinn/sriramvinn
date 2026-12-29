@@ -93,7 +93,7 @@ WHERE used < 5;
 -- no row changed: refuse
 ```
 
-The chart and the SQL come from a small rebuild you can run, 30 trials each way: [`lab/limit.py`](./lab/limit.py). The real tool handles sends one at a time and takes the slot before it sends. If the send then fails, the slot stays used, so a failure can only make it send fewer.
+The chart and the SQL come from a small rebuild you can run, 30 trials each way: [`lab/limit.py`](./lab/limit.py). The real tool counts sends one at a time, and takes the slot before it sends. If the send then fails, the slot stays used, so a failure can only make it send fewer.
 
 ### Search, at Ansearch
 
